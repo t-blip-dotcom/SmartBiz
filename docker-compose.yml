@@ -1,0 +1,12 @@
+# Optional: runs PostgreSQL only, matching backend/.env.example
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: smartbiz
+      POSTGRES_USER: smartbiz
+      POSTGRES_PASSWORD: smartbiz
+    ports: ["5432:5432"]
+    volumes: ["smartbiz_pg:/var/lib/postgresql/data"]
+volumes:
+  smartbiz_pg:

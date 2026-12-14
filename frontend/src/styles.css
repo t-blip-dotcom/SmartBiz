@@ -1,0 +1,29 @@
+:root { --brand: #0f766e; --brand-dark: #115e59; --ink: #1f2937; --muted: #6b7280; --bg: #f5f7f8; }
+body { background: var(--bg); color: var(--ink); }
+.btn-brand { background: var(--brand); border-color: var(--brand); color: #fff; }
+.btn-brand:hover { background: var(--brand-dark); border-color: var(--brand-dark); color: #fff; }
+.text-brand { color: var(--brand); }
+.sidebar { width: 230px; background: #fff; border-right: 1px solid #e5e7eb; min-height: 100vh; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.sidebar .brand { font-weight: 700; font-size: 1.25rem; color: var(--brand); padding: 1rem 1.25rem; }
+.sidebar .nav-link { color: var(--ink); padding: .6rem 1.25rem; border-radius: 0; display: flex; gap: .6rem; align-items: center; }
+.sidebar .nav-link.active { background: #ecfdf5; color: var(--brand); font-weight: 600; border-left: 3px solid var(--brand); }
+.sidebar .nav-link:hover { background: #f3f4f6; }
+.main { flex: 1; min-width: 0; }
+.topbar { background: #fff; border-bottom: 1px solid #e5e7eb; padding: .6rem 1rem; }
+.page { padding: 1.25rem; max-width: 1280px; }
+.stat { background: #fff; border: 1px solid #e5e7eb; border-radius: .75rem; padding: 1rem; height: 100%; }
+.stat .label { color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .03em; }
+.stat .value { font-size: 1.5rem; font-weight: 700; }
+.stat .hint { color: var(--muted); font-size: .78rem; }
+.cardx { background: #fff; border: 1px solid #e5e7eb; border-radius: .75rem; padding: 1rem; }
+.empty { text-align: center; color: var(--muted); padding: 2rem 1rem; }
+.slot-btn { min-width: 76px; }
+.insight { border-left: 4px solid #9ca3af; background: #fff; padding: .75rem 1rem; border-radius: .5rem; margin-bottom: .6rem; }
+.insight.positive { border-color: #16a34a; } .insight.warning { border-color: #d97706; } .insight.info { border-color: #0f766e; }
+.table-sm td, .table-sm th { vertical-align: middle; }
+.clickable { cursor: pointer; }
+@media (max-width: 991px) {
+  .sidebar { position: fixed; z-index: 1040; left: -240px; transition: left .2s; }
+  .sidebar.open { left: 0; box-shadow: 0 0 40px rgba(0,0,0,.3); }
+}
+@media print { .sidebar, .topbar, .no-print { display: none !important; } }
